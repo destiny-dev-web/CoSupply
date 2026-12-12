@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoSupply · Create more. Own less.</title>
+<meta name="description" content="CoSupply is a peer-to-peer creative equipment rental marketplace for Nigeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#17130F;background:#F5F1EB;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Bricolage Grotesque','Inter',sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FF7A0A;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media(min-width:700px){.wrap{padding:0 32px}}
+.dark{background:#17130F;color:#F8EFE6}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand span{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em}
+.links{display:flex;flex-wrap:wrap;gap:4px}
+.nl{padding:10px 14px;font-size:15px;color:#E4D9CC;border-radius:8px}.nl:hover{color:#fff}.nl.on{color:#fff;background:#2E261E}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;border:0;cursor:pointer;white-space:nowrap}
+.btn-o{background:#FF7A0A;color:#17130F}.btn-o:hover{background:#FF9433}
+.btn-g{border:1.5px solid currentColor;background:transparent}
+.btn-l{background:#fff;border:1.5px solid #17130F;color:#17130F}.btn-l:hover{background:#F5F1EB}
+.btn[disabled]{background:#E6DED4;color:#3A332C;cursor:default}
+.btn-s{min-height:44px;padding:0 20px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#FF9433}
+.hero{padding-top:36px;padding-bottom:64px}
+.hero-top{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:40px}
+.hero h1{font-size:clamp(48px,9vw,84px);line-height:.98}
+.lead{font-size:19px;line-height:1.55;color:#CFC3B6;max-width:520px}
+.bk{flex:1 1 340px;max-width:460px;background:#231D17;border:1px solid #3A3027;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.pill{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;display:inline-block}
+.p-w{background:#FFE3C7;color:#7A2E00}.p-g{background:#DDF0DD;color:#14501B}.p-n{background:#EFE7DC;color:#3A332C}
+.p-b{background:#DCE8F7;color:#123A6B}.p-r{background:#F8D9D4;color:#7A1C10}
+.search{margin-top:48px;background:#fff;color:#17130F;border-radius:24px;padding:12px;display:flex;flex-wrap:wrap;gap:8px}
+.field{flex:1 1 180px;min-width:0;display:flex;flex-direction:column;gap:2px;padding:10px 18px}
+.field+.field{border-left:1px solid #E6DED4}
+@media(max-width:700px){.field+.field{border-left:0;border-top:1px solid #E6DED4}}
+.field label{font-size:12px;font-weight:600;color:#5E554C;letter-spacing:.06em;text-transform:uppercase}
+.field input{border:0;outline:0;font-size:16px;padding:4px 0;background:transparent;width:100%}
+.sec{padding-top:80px}
+.sec h2,.h2{font-size:clamp(32px,5vw,44px);line-height:1.05}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.more{font-weight:600;color:#C2410C}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cat{background:#fff;border:1px solid #E6DED4;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px;min-height:92px;transition:transform .15s,border-color .15s}
+.cat:hover{border-color:#FF7A0A;transform:translateY(-2px)}
+.cat b{font-family:'Bricolage Grotesque',sans-serif;font-size:21px}.cat span{font-size:14px;color:#5E554C}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.fc{background:#fff;border:1px solid #E6DED4;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+.fc:hover{box-shadow:0 10px 30px rgba(23,19,15,.12)}
+.thumb{height:170px;display:flex;align-items:center;justify-content:center;position:relative}
+.thumb .tag{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;background:#fff;padding:4px 10px;border-radius:999px}
+.fb{padding:18px;display:flex;flex-direction:column;gap:8px}
+.fb h3{font-size:19px}.muted{color:#5E554C}.sm{font-size:14px}
+.price{font-weight:600;font-size:17px}.price small{font-weight:400;font-size:14px;color:#5E554C}
+.fb .go{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.go i{font-style:normal;font-size:14px;font-weight:600;color:#C2410C}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.steps div{border-top:3px solid #17130F;padding-top:18px;display:flex;flex-direction:column;gap:8px}
+.steps small{font-size:14px;font-weight:600;color:#C2410C}.steps h3{font-size:24px}.steps p{color:#5E554C;line-height:1.55}
+.band{background:#17130F;color:#F8EFE6;border-radius:28px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:40px}
+.band .a{flex:1 1 360px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.band .b{flex:1 1 360px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px}
+.band .b h3{font-size:20px}.band .b p{color:#BDB1A5;line-height:1.5;font-size:15px;margin-top:6px}
+.faq{max-width:880px;margin:0 auto}
+.faq .q{border-bottom:1px solid #D9CFC2}.faq .qs{border-top:1px solid #D9CFC2}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:transparent;border:0;padding:20px 0;font-size:18px;font-weight:600;text-align:left;cursor:pointer;color:#17130F;min-height:44px}
+.faq button b{font-size:26px;color:#C2410C;flex:none}
+.faq p{padding:0 40px 22px 0;color:#5E554C;line-height:1.6}
+footer{margin-top:80px;padding:56px 0 36px}
+.fcols{display:flex;flex-wrap:wrap;gap:40px 56px}
+.fcols div{display:flex;flex-direction:column;gap:10px}
+.fl{color:#BDB1A5;font-size:14px}.fl:hover{color:#fff}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:500;cursor:pointer;background:#fff;color:#17130F;border:1.5px solid #D9CFC2}
+.chip.on{background:#17130F;color:#F8EFE6;border-color:#17130F}
+.page{padding-top:24px;padding-bottom:20px;display:flex;flex-direction:column;gap:26px}
+.page h1{font-size:clamp(36px,6vw,52px);line-height:1.02}
+.two{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.left{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:34px}
+.right{flex:0 1 410px;min-width:280px;width:100%;background:#fff;border:1px solid #E6DED4;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px}
+.spec div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #D9CFC2}
+.spec span{color:#5E554C}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag2{background:#fff;border:1px solid #E6DED4;padding:8px 14px;border-radius:999px;font-size:15px}
+.cal{background:#fff;border:1px solid #E6DED4;border-radius:18px;padding:20px;max-width:460px}
+.cal .g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .h{font-size:12px;font-weight:600;color:#5E554C;margin-bottom:8px}
+.cal .d{height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:14px}
+.cal .d.sel{background:#FF7A0A;font-weight:600}.cal .d.bk{background:#E6DED4;color:#8F8478;text-decoration:line-through}
+.stepb{min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid #D9CFC2;background:#fff;font-size:20px;cursor:pointer;color:#17130F}
+.stepb:hover{border-color:#FF7A0A}
+.box{background:#fff;border:1px solid #E6DED4;border-radius:18px}
+.seg{display:flex;flex-direction:column;gap:8px}
+.opt{color:#17130F;display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1.5px solid #D9CFC2;border-radius:14px;padding:12px 14px;cursor:pointer;min-height:44px}
+.opt.on{border-color:#17130F;background:#FFF6EC}
+.opt i{width:18px;height:18px;border-radius:50%;border:2px solid #D9CFC2;flex:none;margin-top:2px}
+.opt.on i{border:5px solid #17130F}
+.opt b{display:block;font-size:15px}.opt span{font-size:13px;color:#5E554C}
+.inp{width:100%;min-height:44px;border:1.5px solid #D9CFC2;border-radius:12px;padding:0 14px;background:#fff}
+.dash{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-start;padding-top:20px;padding-bottom:20px}
+.side{flex:0 0 220px;display:flex;flex-direction:column;gap:4px}
+.side a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-size:15px;color:#3A332C;cursor:pointer}
+.side a:hover{background:#EFE7DC}.side a.on{background:#17130F;color:#F8EFE6;font-weight:600}
+.main{flex:1 1 600px;min-width:0;display:flex;flex-direction:column;gap:34px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.stat{background:#fff;border:1px solid #E6DED4;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:'Bricolage Grotesque',sans-serif;font-size:32px}
+.stat.hl{background:#FFE9D6;border-color:#F5C99E}
+.req{padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.req .t{flex:1 1 260px;min-width:0}
+.gear{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #EFE7DC}
+.gear:last-child{border-bottom:0}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #EFE7DC}
+.kv:last-child{border-bottom:0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.plan{background:#fff;border:1.5px solid #E6DED4;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.plan.cur{border-color:#17130F}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.45}
+.plan li{display:flex;gap:10px}.plan li:before{content:"✓";color:#C2410C;font-weight:700}
+.cfg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #EFE7DC}
+.cfg:last-child{border-bottom:0}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;padding:6px 0}
+.chk i{width:20px;height:20px;border-radius:50%;border:2px solid #D9CFC2;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-style:normal}
+.chk.ok i{background:#17130F;border-color:#17130F;color:#fff}
+.note{background:#FFF6EC;border:1px solid #F5C99E;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;color:#5A2A06}
+.demo{color:#8F8478;font-size:13px}
+.dnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.who{display:flex;align-items:center;gap:12px}
+.who .av{width:38px;height:38px;border-radius:50%;background:#FF7A0A;color:#17130F;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.who .rl{font-size:13px;color:#BDB1A5;line-height:1.2}.who .rl b{display:block;color:#F8EFE6;font-size:15px}
+.so{padding:10px 16px;font-size:14px;color:#E4D9CC;border:1px solid #3A3027;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}.so:hover{color:#fff;border-color:#8F8478}
+@media(max-width:760px){
+.nav{padding:12px 0;gap:8px}
+.brand span{font-size:22px}.brand svg{width:38px;height:27px}
+.nav .links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:0;margin:0 -4px;scrollbar-width:none}
+.nav .links::-webkit-scrollbar{display:none}
+.nl{white-space:nowrap;padding:10px 12px;font-size:14px}
+.nav .btn{min-height:42px;padding:0 18px}
+.side{flex:1 1 100%;flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none;border-bottom:1px solid #E6DED4}
+.side::-webkit-scrollbar{display:none}
+.side a{white-space:nowrap;border-radius:999px;padding:0 16px;min-height:42px;background:#fff;border:1px solid #E6DED4}
+.side a.on{border-color:#17130F}
+.main{flex-basis:100%}
+.page h1{font-size:clamp(30px,8vw,40px)}
+}
+.backbar{padding-top:18px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #17130F;background:#fff;color:#17130F;font-weight:600;font-size:15px;cursor:pointer}
+.back:hover{background:#EFE7DC}
+.lnk{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px;min-height:44px}
+.lnk:hover{border-color:#FF7A0A}
+.lnk span{display:block;font-size:14px;color:#5E554C;margin-top:2px}.lnk i{font-style:normal;font-size:22px;color:#C2410C}
+.formbox{max-width:520px;background:#fff;border:1px solid #E6DED4;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.fld{display:flex;flex-direction:column;gap:6px}.fld label{font-size:14px;font-weight:600}
+textarea.inp{padding:12px 14px;min-height:110px;font:inherit}
+.msg{max-width:80%;padding:12px 16px;border-radius:16px;line-height:1.5}
+.msg.me{align-self:flex-end;background:#17130F;color:#F8EFE6}.msg.th{align-self:flex-start;background:#fff;border:1px solid #E6DED4}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+
+const LOGO='<svg width="46" height="33" viewBox="470 290 610 440" aria-hidden="true"><path d="M875 304H672C565 304 480 388 480 490C480 592 565 672 672 672H715Q735 672 750 655L833 568H665C618 568 585 534 585 490C585 446 618 408 665 408H760Q780 408 795 390Z" fill="#F8EFE6"/><path d="M730 530L862 395Q874 385 890 385H985C1020 385 1043 405 1052 440C1060 470 1063 495 1063 510C1063 495 1050 492 1025 492H800Q770 495 730 530Z" fill="#FF7A0A"/><path d="M762 711L985 492H1025Q1063 497 1063 525Q1062 550 1040 572L935 680Q910 708 870 711Z" fill="#FF7000"/><path d="M985 492H1025Q1063 497 1063 525Q1062 550 1040 572L960 652L930 600Z" fill="#D94A06"/></svg>';
+const IC={
+ cam:'<rect x="6" y="18" width="52" height="34" rx="6"/><circle cx="32" cy="35" r="10"/><path d="M22 18l4-7h12l4 7"/>',
+ lens:'<circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="5"/>',
+ light:'<path d="M18 8h28l8 22H10z"/><path d="M32 30v22M20 58h24"/>',
+ mic:'<rect x="24" y="6" width="16" height="30" rx="8"/><path d="M16 30a16 16 0 0032 0M32 46v12M22 58h20"/>',
+ drone:'<circle cx="14" cy="14" r="8"/><circle cx="50" cy="14" r="8"/><circle cx="14" cy="50" r="8"/><circle cx="50" cy="50" r="8"/><rect x="24" y="24" width="16" height="16" rx="4"/><path d="M20 20l4 4M44 20l-4 4M20 44l4-4M44 44l-4-4"/>'
+};
+const ic=(k,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64" fill="none" stroke="#17130F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const fmt=n=>'₦'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const ITEMS=[
+ {name:'Sony FX3 cinema camera',cat:'Cameras',kind:'cam',price:65000,loc:'Lekki, Lagos',rating:4.9,reviews:24,cond:'Excellent',rank:1},
+ {name:'Canon R5 body',cat:'Cameras',kind:'cam',price:50000,loc:'Ikeja, Lagos',rating:4.8,reviews:31,cond:'Excellent',rank:2},
+ {name:'Sigma 24-70mm f/2.8',cat:'Lenses',kind:'lens',price:18000,loc:'Yaba, Lagos',rating:4.8,reviews:17,cond:'Good',rank:3},
+ {name:'Sony 85mm f/1.4 GM',cat:'Lenses',kind:'lens',price:22000,loc:'Wuse, Abuja',rating:4.9,reviews:13,cond:'Excellent',rank:4},
+ {name:'Aputure 600d Pro kit',cat:'Lighting',kind:'light',price:40000,loc:'Ikeja, Lagos',rating:4.9,reviews:11,cond:'Excellent',rank:5},
+ {name:'Godox SL-60 two-light set',cat:'Lighting',kind:'light',price:15000,loc:'Surulere, Lagos',rating:4.6,reviews:22,cond:'Good',rank:6},
+ {name:'Rode Wireless Pro mic kit',cat:'Audio',kind:'mic',price:12000,loc:'Garki, Abuja',rating:4.7,reviews:19,cond:'Excellent',rank:7},
+ {name:'DJI Mavic 3 Pro',cat:'Drones',kind:'drone',price:55000,loc:'Wuse, Abuja',rating:4.7,reviews:9,cond:'Excellent',rank:8}
+];
+const TINT={cam:'#FFE9D6',lens:'#EFE7DC',light:'#FFE9D6',mic:'#EFE7DC',drone:'#FFE9D6'};
+const CATS=[['Cameras','Cinema bodies, mirrorless, camcorders'],['Lenses','Primes, zooms, cine glass'],['Lighting','LED panels, softboxes, stands'],['Audio Equipment','Mics, recorders, mixers'],['Drones','Aerial video and photo'],['Tripods and Stabilisation','Gimbals, sliders, rigs'],['Studio Equipment','Backdrops, flags, grip'],['Computers and Editing','Laptops, monitors, storage'],['Other Production Equipment','Event and film gear']];
+const FAQ=[
+ ['Do I need an account to browse equipment?','No. Anyone can search, filter and view listings. You need an account to send a booking request or to list your own equipment.'],
+ ['How does a booking work?','You send a request and the owner approves or declines it. If approved, you pay through CoSupply before the payment deadline and the booking is confirmed.'],
+ ['How do I get the equipment?','Choose direct collection, arranged between you and the owner, or CoSupply-coordinated delivery. Delivery charges are shown separately from the rental price.'],
+ ['What if equipment is damaged or not as described?','Condition photos and handover confirmations are kept on record. Report a problem from your booking and an administrator reviews the evidence.'],
+ ['Do I need a subscription?','No. Renters never need one. Owners can start free and upgrade to Pro or Business for extra tools.']
+];
+const DEPOSIT=150000, DAILY=65000;
+const S={cat:'All',sort:'Recommended',days:3,handover:'collect',addr:'',book:'none',role:'renter',added:false,
+ req:['Pending Approval','Pending Approval','Pending Approval'],
+ comm:10,freeLimit:5,deadline:24,delivFee:8000,plan:'Free',disputes:['Open','Open'],
+ msgs:[['th','Hi! Happy to arrange collection at Lekki Phase 1.'],['me','Great, is Wednesday morning ok?']]};
+const PC={'Pending Approval':'p-w','Awaiting Payment':'p-w','Approved':'p-b','Declined':'p-n','Confirmed':'p-g','Active Rental':'p-g','Completed':'p-n','Cancelled':'p-n','Expired':'p-n','Disputed':'p-r','Open':'p-r','Resolved':'p-g','Live':'p-g','Paused':'p-n','Pending review':'p-w','Paid':'p-g','Processing':'p-w','Refunded':'p-n'};
+const lab=s=>s==='Approved'?'Approved · awaiting payment':s;
+const pill=s=>`<span class="pill ${PC[s]||'p-n'}">${lab(s)}</span>`;
+const hLabel=h=>h==='delivery'?'CoSupply delivery':'Direct collection';
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const retLabel=()=>`${WD[(15+S.days+1)%7]} ${15+S.days} Dec`;
+const bookTotals=()=>{const rental=DAILY*S.days,deliv=S.handover==='delivery'?S.delivFee:0;return{rental,deliv,total:rental+DEPOSIT+deliv};};
+const bookStage=()=>({none:0,'Pending Approval':1,Approved:2,Confirmed:3}[S.book]);
+const go=(h,t)=>`<a class="btn btn-o" href="${h}">${t}</a>`;
+
+const nav=(on)=>`<div class="dark"><div class="wrap"><div class="nav">
+<a class="brand" href="#/" aria-label="CoSupply home">${LOGO}<span>CoSupply</span></a>
+<nav class="links" aria-label="Main">
+<a class="nl ${on==='home'?'on':''}" href="#/">Home</a>
+<a class="nl ${on==='explore'?'on':''}" href="#/explore">Explore Equipment</a>
+<a class="nl ${on==='how'?'on':''}" href="#/how">How It Works</a>
+<a class="nl ${on==='supplier'?'on':''}" href="#/supplier">Become a Supplier</a></nav>
+<div class="row" style="align-items:center"><a class="nl ${on==='signin'?'on':''}" href="#/signin">Sign In</a><a class="btn btn-o" href="#/signup">Get Started</a></div>
+</div></div></div>`;
+const dnav=(on)=>{const n={renter:['Renter','Tobi A.','TA'],owner:['Equipment owner','Ade Olawale','AO'],admin:['Administrator','CoSupply admin','CA']}[on];return `<div class="dark"><div class="wrap"><div class="dnav"><a class="brand" href="${on==='admin'?'#/admin':'#/'}" aria-label="CoSupply home">${LOGO}<span>CoSupply</span></a><div class="who"><div class="rl"><b>${n[1]}</b>${n[0]}</div><div class="av">${n[2]}</div><a class="so" href="#/">Sign out</a></div></div></div></div>`;};
+const footer=()=>`<footer class="dark"><div class="wrap"><div class="fcols" style="justify-content:space-between">
+<div style="max-width:320px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:26px">CoSupply</span><p style="color:#BDB1A5;line-height:1.55;font-size:15px;margin-top:10px">A shared equipment and resource marketplace for the creative industry.</p></div>
+<div class="fcols"><div><b>Company</b><a class="fl" href="#/page/about">About CoSupply</a><a class="fl" href="#/page/contact">Contact</a><a class="fl" href="#/page/help">Help Centre</a><a class="fl" href="#/faq">FAQs</a></div>
+<div><b>Legal</b><a class="fl" href="#/page/terms">Terms and Conditions</a><a class="fl" href="#/page/privacy">Privacy Policy</a><a class="fl" href="#/page/rental-policy">Rental and Cancellation Policy</a></div>
+<div><b>Prototype views</b><a class="fl" href="#/renter">Renter dashboard</a><a class="fl" href="#/owner">Owner dashboard</a><a class="fl" href="#/plans">Subscription plans</a><a class="fl" href="#/admin">Admin dashboard</a></div></div>
+</div><p style="margin-top:36px;color:#8F8478;font-size:13px">Prototype with demo listings, prices and ratings. © 2026 CoSupply</p></div></footer>`;
+const card=(x)=>`<a class="fc" href="#/details"><div class="thumb" style="background:${TINT[x.kind]}">${ic(x.kind,80)}<span class="tag">${x.cond}</span></div>
+<div class="fb"><h3>${x.name}</h3><p class="sm muted">${x.loc} · ★ ${x.rating} (${x.reviews})</p>
+<div class="go"><span class="price">${fmt(x.price)}<small> / day</small></span><i>View details</i></div></div></a>`;
+const side=(items,on)=>`<nav class="side" aria-label="Dashboard">${items.map(t=>`<a class="${t[0]===on?'on':''}" href="${t[1]}">${t[0]}</a>`).join('')}</nav>`;
+const dash=(items,on,title,sub,content,sw)=>`<div class="wrap dash">${side(items,on)}<div class="main"><div class="row" style="justify-content:space-between;align-items:center"><div><h1 style="font-size:clamp(34px,6vw,44px);line-height:1.05">${title}</h1><p class="muted" style="margin-top:6px">${sub}</p></div>${sw||''}</div>${content}</div></div>`;
+const lnk=(h,t,d)=>`<a class="box lnk" href="${h}"><div><b>${t}</b><span>${d}</span></div><i>→</i></a>`;
+const stat=(l,v,hl)=>`<div class="stat ${hl?'hl':''}"><span class="sm ${hl?'':'muted'}"${hl?' style="color:#5A2A06"':''}>${l}</span><b>${v}</b></div>`;
+const fld=(id,l,type,ph,val)=>`<div class="fld"><label for="${id}">${l}</label>${type==='area'?`<textarea class="inp" id="${id}" placeholder="${ph||''}"></textarea>`:`<input class="inp" id="${id}" type="${type||'text'}" placeholder="${ph||''}" value="${val||''}">`}</div>`;
+const formPage=(title,intro,fields,cta,act,extra)=>`<div class="wrap page"><div style="max-width:520px"><h1>${title}</h1>${intro?`<p class="muted" style="margin-top:8px;font-size:17px;line-height:1.55">${intro}</p>`:''}</div>
+<form class="formbox" onsubmit="return false">${fields}<button class="btn btn-o" data-a="${act[0]}" data-v="${act[1]||''}">${cta}</button>${extra||''}</form></div>`;
+const RR=['Sony FX3 cinema camera','Tobi A.'];
+
+/* ---------- PUBLIC PAGES ---------- */
+function home(){
+ const feat=[0,2,4,7].map(i=>card(ITEMS[i])).join('');
+ const cm={'Cameras':'Cameras','Lenses':'Lenses','Lighting':'Lighting','Audio Equipment':'Audio','Drones':'Drones'};
+ return `<div class="dark"><div class="wrap hero">
+<div class="hero-top"><div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:26px">
+<p class="eyebrow">Creative equipment marketplace · Nigeria</p>
+<h1>Create more.<br>Own less.</h1>
+<p class="lead">Rent cameras, lenses, lighting, audio and drones from creatives near you. List your own kit and earn from gear that sits idle between shoots.</p>
+<div class="row"><a class="btn btn-o" href="#/explore">Explore Equipment</a><a class="btn btn-g" href="#/supplier">List Your Equipment</a></div></div>
+<div class="bk"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="sm" style="color:#BDB1A5;letter-spacing:.08em;text-transform:uppercase">Booking request</span><span class="pill p-w">Pending approval</span></div>
+<div style="display:flex;gap:16px;align-items:center"><div style="width:72px;height:72px;border-radius:16px;background:#F8EFE6;display:flex;align-items:center;justify-content:center;flex:none">${ic('cam',44)}</div>
+<div style="min-width:0"><h3 style="font-size:21px">Sony FX3 cinema camera</h3><p class="sm" style="color:#BDB1A5;margin-top:4px">Lekki, Lagos · Tue 15 – Fri 18 Dec</p></div></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid #3A3027;padding-top:16px"><span style="color:#BDB1A5">3 days × ₦65,000</span><b>₦195,000</b></div>
+<div style="display:flex;gap:8px"><i style="flex:1;height:6px;border-radius:3px;background:#FF7A0A"></i><i style="flex:1;height:6px;border-radius:3px;background:#FF7A0A"></i><i style="flex:1;height:6px;border-radius:3px;background:#3A3027"></i><i style="flex:1;height:6px;border-radius:3px;background:#3A3027"></i><i style="flex:1;height:6px;border-radius:3px;background:#3A3027"></i></div>
+<p style="font-size:13px;color:#BDB1A5">Request sent · Owner approval · Payment · Handover · Return</p></div></div>
+<form class="search" onsubmit="return false" aria-label="Search equipment">
+<div class="field" style="flex:2 1 240px"><label for="q">Equipment</label><input id="q" placeholder="Camera, lens, light kit…"></div>
+<div class="field"><label for="loc">Location</label><input id="loc" placeholder="Lagos, Abuja…"></div>
+<div class="field"><label for="dt">Dates</label><input id="dt" placeholder="Add dates"></div>
+<button class="btn btn-o" data-a="go" data-v="#/explore" style="min-height:60px;padding:0 36px;font-size:16px">Search</button></form>
+</div></div>
+<div class="wrap sec"><div class="sec-head"><h2>Popular categories</h2><a class="more" href="#/explore">Browse all equipment →</a></div>
+<div class="cats">${CATS.map(c=>`<a class="cat" href="#/explore" data-a="catgo" data-v="${cm[c[0]]||'All'}"><b>${c[0]}</b><span>${c[1]}</span></a>`).join('')}</div></div>
+<div class="wrap sec"><div class="sec-head"><h2>Featured equipment</h2><a class="more" href="#/explore">See more →</a></div><div class="cards">${feat}</div></div>
+<div class="wrap sec"><div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+${lnk('#/how','How CoSupply works','Four steps from request to return')}${lnk('#/supplier','Become a Supplier','Earn from gear that sits idle')}${lnk('#/faq','Frequently asked questions','Bookings, payments, handover')}</div></div>`;
+}
+
+function explore(){
+ let l=ITEMS.filter(x=>S.cat==='All'||x.cat===S.cat);
+ if(S.sort==='Lowest price')l=l.slice().sort((a,b)=>a.price-b.price);
+ else if(S.sort==='Highest rated')l=l.slice().sort((a,b)=>b.rating-a.rating);
+ else l=l.slice().sort((a,b)=>a.rank-b.rank);
+ const ch=(a,n,cur)=>`<button class="chip ${n===cur?'on':''}" data-a="${a}" data-v="${n}" aria-pressed="${n===cur}">${n}</button>`;
+ return `<div class="wrap page"><div><h1>Explore equipment</h1><p class="muted" style="margin-top:8px;font-size:17px">${l.length} listings available across Lagos and Abuja</p></div>
+<div class="row" style="gap:10px" role="group" aria-label="Category">${['All','Cameras','Lenses','Lighting','Audio','Drones'].map(n=>ch('cat',n,S.cat)).join('')}</div>
+<div class="row" style="gap:8px;align-items:center" role="group" aria-label="Sort"><span class="sm muted" style="margin-right:4px">Sort by</span>${['Recommended','Lowest price','Highest rated'].map(n=>ch('sort',n,S.sort)).join('')}</div>
+<div class="cards">${l.map(card).join('')}</div></div>`;
+}
+
+function how(){return `<div class="wrap page"><h1>How CoSupply works</h1><div class="steps" style="margin-top:10px">
+<div><small>Step 1</small><h3>Discover equipment</h3><p>Search by gear, brand, location and dates. Compare prices, photos and owner ratings.</p></div>
+<div><small>Step 2</small><h3>Request and get approved</h3><p>Pick your dates and send a request. The owner reviews it and approves or declines.</p></div>
+<div><small>Step 3</small><h3>Pay and choose handover</h3><p>Once approved, pay through CoSupply. Collect from the owner, or request CoSupply-coordinated delivery.</p></div>
+<div><small>Step 4</small><h3>Shoot, return, review</h3><p>Confirm collection and return with condition records, then leave a verified review.</p></div></div>
+<div class="row" style="margin-top:14px">${go('#/explore','Explore Equipment')}<a class="btn btn-l" href="#/supplier">Become a Supplier</a></div></div>`;}
+
+function faq(){return `<div class="wrap page"><h1>Frequently asked questions</h1><div style="max-width:820px;display:flex;flex-direction:column;gap:14px">${FAQ.map(f=>`<div class="box" style="padding:22px"><h3 style="font-size:20px">${f[0]}</h3><p class="muted" style="margin-top:8px;line-height:1.6">${f[1]}</p></div>`).join('')}</div></div>`;}
+
+function supplier(){return `<div class="wrap page"><div style="max-width:720px"><p class="eyebrow" style="color:#C2410C">For equipment owners</p><h1 style="margin-top:8px">Got gear sitting idle? Put it to work.</h1><p class="muted" style="margin-top:12px;font-size:18px;line-height:1.55">List your equipment, approve every request, and get paid through CoSupply. You see your earnings after commission before you accept.</p></div>
+<div class="row">${`<a class="btn btn-o" href="#/signup" data-a="role" data-v="owner">Start listing</a>`}<a class="btn btn-l" href="#/plans">See plans</a><a class="btn btn-g" href="#/signin" style="color:#17130F">Already a supplier? Sign in</a></div>
+<div class="steps" style="margin-top:20px"><div><small>Step 1</small><h3>Create your account</h3><p>Sign up and choose Equipment owner. One account can also rent.</p></div><div><small>Step 2</small><h3>List your equipment</h3><p>Add photos, condition, price, deposit and availability.</p></div><div><small>Step 3</small><h3>Approve requests</h3><p>You accept or decline each booking request.</p></div><div><small>Step 4</small><h3>Hand over and get paid</h3><p>Confirm handover and return, then receive your payout.</p></div></div></div>`;}
+
+const INFO={about:['About CoSupply','CoSupply is a shared equipment and resource marketplace for the creative industry, starting in Nigeria.'],contact:['Contact','Contact details will be added here.'],help:['Help Centre','Help articles will be added here.'],terms:['Terms and Conditions','Terms and conditions will be added here.'],privacy:['Privacy Policy','The privacy policy will be added here.'],'rental-policy':['Rental and Cancellation Policy','Cancellation, refund and damage rules are still being decided and will be added here.']};
+function info(k){const i=INFO[k]||INFO.about;return `<div class="wrap page"><div style="max-width:720px"><h1>${i[0]}</h1><p class="muted" style="margin-top:12px;font-size:18px;line-height:1.6">${i[1]}</p></div></div>`;}
+
+/* ---------- AUTH ---------- */
+function signin(){return formPage('Sign in','Welcome back. Sign in to manage your bookings and listings.',fld('em','Email','email','you@example.com')+fld('pw','Password','password',''),'Sign in',['go','#/renter'],`<a class="more" href="#/forgot">Forgot password?</a><p class="sm muted">New here? <a class="more" href="#/signup">Create an account</a></p>`);}
+function signup(){
+ const o=(v,t,d)=>`<button type="button" class="opt ${S.role===v?'on':''}" data-a="role" data-v="${v}" aria-pressed="${S.role===v}"><i></i><div><b>${t}</b><span>${d}</span></div></button>`;
+ return formPage('Create your account','Join CoSupply to rent equipment, list your own, or both.',fld('nm','Full name','text','Your name')+fld('em','Email','email','you@example.com')+fld('ph','Phone number','tel','+234…')+fld('pw','Password','password','')+fld('pw2','Confirm password','password','')+`<div class="seg" role="group" aria-label="Account type"><p class="sm muted"><b>I WANT TO</b></p>${o('renter','Rent equipment','Browse, book and pay for gear.')}${o('owner','List my equipment','Earn from your gear. You can rent too.')}</div>`,'Create account',['go','#/verify'],`<p class="sm muted">Already have an account? <a class="more" href="#/signin">Sign in</a></p>`);
+}
+function forgot(){return formPage('Forgot password','Enter your email and we will send a reset link.',fld('em','Email','email','you@example.com'),'Send reset link',['go','#/signin'],`<p class="sm muted">Remembered it? <a class="more" href="#/signin">Back to sign in</a></p>`);}
+function verify(){return `<div class="wrap page"><div class="formbox"><h1 style="font-size:36px">Check your email</h1><p class="muted" style="line-height:1.6">We sent a verification link to your email address. Verify it to finish setting up your account.</p><button class="btn btn-o" data-a="go" data-v="${S.role==='owner'?'#/owner':'#/renter'}">I have verified my email</button><p class="demo">Prototype: no email is sent.</p></div></div>`;}
+
+/* ---------- DETAILS + BOOKING FLOW ---------- */
+function details(){
+ const d=S.days,ret=15+d,booked=[8,9,10,22,23,24],T=bookTotals();
+ let cells='<div></div>';
+ for(let i=1;i<=31;i++){const c=(i>=15&&i<ret)?'sel':booked.includes(i)?'bk':'';cells+=`<div class="d ${c}">${i}</div>`;}
+ return `<div class="wrap page"><div class="two"><div class="left">
+<div><div style="height:min(380px,60vw);border-radius:24px;background:#FFE9D6;display:flex;align-items:center;justify-content:center">${ic('cam',170)}</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px">${['Front','Side ports','Kit contents'].map(t=>`<div style="height:90px;border-radius:14px;background:#EFE7DC;display:flex;align-items:center;justify-content:center;font-size:13px;color:#5E554C">${t}</div>`).join('')}</div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><div class="tags"><span class="pill" style="background:#fff;border:1px solid #E6DED4">Excellent condition</span><span class="pill" style="background:#fff;border:1px solid #E6DED4">Verified owner</span></div>
+<h1>Sony FX3 cinema camera</h1><p class="muted">Sony · ILME-FX3 · Lekki, Lagos · <a class="more" href="#/reviews">★ 4.9 (24 reviews)</a></p>
+<p style="line-height:1.65;font-size:17px;max-width:640px">Full-frame cinema body, well kept and shot on weekly. Dual-native ISO for low light, 4K up to 120p and a built-in cooling fan for long takes. Collect from Lekki Phase 1 or request delivery within Lagos.</p>
+<div class="row"><a class="btn btn-l btn-s" href="#/messages">Message owner</a><a class="btn btn-l btn-s" href="#/reviews">Read reviews</a></div></div>
+<div><h2 style="font-size:28px;margin-bottom:12px">Specifications</h2><div class="spec"><div><span>Sensor</span><b style="font-weight:500">Full-frame 12.1 MP</b></div><div><span>Video</span><b style="font-weight:500">4K to 120p</b></div><div><span>Mount</span><b style="font-weight:500">Sony E</b></div><div><span>Audio</span><b style="font-weight:500">XLR handle included</b></div></div></div>
+<div><h2 style="font-size:28px;margin-bottom:12px">Included in the rental</h2><div class="tags">${['2 × NP-FZ100 batteries','Dual charger','XLR handle','128 GB CFexpress card','Hard case'].map(t=>`<span class="tag2">${t}</span>`).join('')}</div></div>
+<div><h2 style="font-size:28px;margin-bottom:12px">Availability · December 2026</h2><div class="cal"><div class="g h"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="g">${cells}</div>
+<div class="sm muted" style="margin-top:14px;display:flex;gap:16px;flex-wrap:wrap"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#FF7A0A"></i> Your dates</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:#E6DED4"></i> Booked</span></div></div></div>
+</div>
+<aside class="right"><div style="display:flex;align-items:baseline;gap:8px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:36px;font-weight:700">₦65,000</span><span class="muted">per day</span></div>
+<p class="sm muted" style="margin-top:-10px">Weekly rate ₦390,000 · Security deposit ₦150,000, refundable</p>
+<div style="display:flex;justify-content:space-between;gap:12px;border:1px solid #D9CFC2;border-radius:14px;padding:14px 16px"><div><p class="sm muted"><b>COLLECT</b></p><p style="font-weight:500;margin-top:2px">Tue 15 Dec</p></div><div style="text-align:right"><p class="sm muted"><b>RETURN</b></p><p style="font-weight:500;margin-top:2px">${retLabel()}</p></div></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span style="font-weight:500">Rental length</span><div style="display:flex;align-items:center;gap:12px"><button class="stepb" data-a="dec" aria-label="One day fewer">−</button><b style="min-width:64px;text-align:center">${d} ${d===1?'day':'days'}</b><button class="stepb" data-a="inc" aria-label="One day more">+</button></div></div>
+<div class="seg" role="group" aria-label="Handover"><p class="sm muted"><b>HANDOVER</b></p>
+<button class="opt ${S.handover==='collect'?'on':''}" data-a="handover" data-v="collect" aria-pressed="${S.handover==='collect'}"><i></i><div><b>Direct collection</b><span>Arrange collection and return with the owner. No delivery fee.</span></div></button>
+<button class="opt ${S.handover==='delivery'?'on':''}" data-a="handover" data-v="delivery" aria-pressed="${S.handover==='delivery'}"><i></i><div><b>CoSupply delivery</b><span>We coordinate delivery and return. ${fmt(S.delivFee)} delivery charge.</span></div></button>
+${S.handover==='delivery'?`<label class="sm muted" for="addr">Delivery address</label><input class="inp" id="addr" placeholder="Street, area, city" value="${S.addr.replace(/"/g,'&quot;')}">`:''}</div>
+<div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #E6DED4;padding-top:16px"><div style="display:flex;justify-content:space-between"><span class="muted">₦65,000 × ${d} ${d===1?'day':'days'}</span><span>${fmt(T.rental)}</span></div><div style="display:flex;justify-content:space-between"><span class="muted">Security deposit</span><span>₦150,000</span></div>${T.deliv?`<div style="display:flex;justify-content:space-between"><span class="muted">Delivery charge</span><span>${fmt(T.deliv)}</span></div>`:''}<div style="display:flex;justify-content:space-between;font-weight:600;font-size:17px;margin-top:4px"><span>Total</span><span>${fmt(T.total)}</span></div></div>
+${S.book==='none'?`<button class="btn btn-o" data-a="request" style="width:100%">Send booking request</button><p class="sm muted" style="line-height:1.5">The owner must approve your request first. You pay only after approval.</p>`:`<a class="btn btn-o" href="#/booking" style="width:100%">View your booking</a>`}
+</aside></div></div>`;
+}
+
+const BK={
+ live:()=>({item:'Sony FX3 cinema camera',dates:`Tue 15 – ${retLabel()}`,h:S.handover,amt:bookTotals().total,st:S.book,ck:[S.book==='Confirmed',S.book==='Confirmed',false,false,false]}),
+ mic:()=>({item:'Rode Wireless Pro mic kit',dates:'Fri 11 – Sun 13 Dec',h:'delivery',amt:36000+S.delivFee,st:'Active Rental',ck:[true,true,true,false,false]}),
+ canon:()=>({item:'Canon R5 body',dates:'Mon 2 – Tue 3 Nov',h:'collect',amt:100000,st:'Completed',ck:[true,true,true,true,true]}),
+ dji:()=>({item:'DJI Mavic 3 Pro',dates:'Sat 5 – Sun 6 Dec',h:'collect',amt:110000,st:'Expired',ck:[false,false,false,false,false]})
+};
+function booking(id){
+ const b=(BK[id]||BK.live)();
+ if(id==='live'&&S.book==='none')return `<div class="wrap page"><h1>No booking yet</h1><p class="muted">Choose dates and send a request on the equipment page.</p><div>${go('#/details','Go to Sony FX3')}</div></div>`;
+ const stage=id==='live'?bookStage():({mic:4,canon:5,dji:0})[id];
+ const names=['Request sent','Owner approval','Payment',b.h==='delivery'?'Delivery':'Collection','Return and review'];
+ const steps=names.map((n,i)=>{const dot=i<stage?'background:#17130F':i===stage?'background:#FF7A0A;border:2px solid #17130F':'background:#fff;border:2px solid #D9CFC2';return `<div style="display:flex;align-items:center;gap:12px;font-size:15px"><span style="width:14px;height:14px;border-radius:50%;flex:none;${dot}"></span><span style="${i<=stage?'font-weight:600':'color:#5E554C'}">${n}</span></div>`}).join('');
+ let act='';
+ if(id==='live'){
+  if(S.book==='Pending Approval')act=`<div class="note">Waiting for the owner. They have been notified.</div><button class="btn btn-l btn-s" data-a="demoApprove">Prototype only: owner approves</button>`;
+  else if(S.book==='Approved')act=`<div class="note">Approved. Pay within ${S.deadline} hours or the booking expires and the equipment is released.</div><a class="btn btn-o" href="#/pay">Pay ${fmt(b.amt)}</a>`;
+  else act=`<div class="note" style="background:#EAF5EA;border-color:#BFE0BF;color:#14501B">Payment received. ${b.h==='delivery'?'CoSupply will schedule your delivery.':'Message the owner to arrange collection.'}</div><a class="btn btn-l btn-s" href="#/messages">Message owner</a>`;
+ }else if(b.st==='Expired')act=`<div class="note">Payment was not completed within the deadline, so the dates were released.</div>`;
+ else if(b.st==='Completed')act=`<a class="btn btn-o" href="#/review">Leave a review</a>`;
+ const ck=['Owner condition photos uploaded','Included accessories confirmed','Collection confirmed','Return confirmed','Photos after return'].map((t,i)=>`<div class="chk ${b.ck[i]?'ok':''}"><i>${b.ck[i]?'✓':''}</i>${t}</div>`).join('');
+ return `<div class="wrap page"><div style="max-width:760px;display:flex;flex-direction:column;gap:22px"><div><div class="row" style="align-items:center;gap:14px"><h1 style="font-size:clamp(30px,5vw,44px)">${b.item}</h1>${pill(b.st)}</div><p class="muted" style="margin-top:8px">${b.dates} · ${hLabel(b.h)} · ${fmt(b.amt)}</p></div>
+<div class="box" style="padding:22px;display:flex;flex-direction:column;gap:12px"><b>Booking progress</b>${steps}</div>
+<div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">${act}</div>
+<div class="box" style="padding:22px"><b>Handover record</b><div style="margin-top:8px">${ck}</div><p class="sm" style="margin-top:10px"><a class="more" href="#/report">Report damage or missing items</a></p></div></div></div>`;
+}
+function pay(){const T=bookTotals();return `<div class="wrap page"><div class="formbox"><h1 style="font-size:36px">Pay for your booking</h1><div><div class="kv"><span class="muted">Rental (${S.days} ${S.days===1?'day':'days'})</span><span>${fmt(T.rental)}</span></div><div class="kv"><span class="muted">Security deposit</span><span>₦150,000</span></div>${T.deliv?`<div class="kv"><span class="muted">Delivery charge</span><span>${fmt(T.deliv)}</span></div>`:''}<div class="kv"><b>Total</b><b>${fmt(T.total)}</b></div></div>
+<button class="btn btn-o" data-a="pay">Pay ${fmt(T.total)}</button><p class="demo">Prototype: no real payment. The live site will use an approved payment provider.</p></div></div>`;}
+function reviews(){return `<div class="wrap page"><div style="max-width:760px"><h1>Reviews · Sony FX3</h1><p class="muted" style="margin-top:6px">★ 4.9 from 24 verified rentals</p><div class="box" style="padding:22px;margin-top:18px"><p><b>★★★★★ Tobi A.</b> <span class="sm muted">· Verified rental · Nov 2026</span></p><p style="line-height:1.6;margin-top:6px">Clean body, batteries fully charged, handover took five minutes. Would rent again.</p></div><div class="box" style="padding:22px;margin-top:14px"><p><b>★★★★☆ Kemi B.</b> <span class="sm muted">· Verified rental · Oct 2026</span></p><p style="line-height:1.6;margin-top:6px">Great camera. Pickup was a little late but the owner kept me updated.</p></div></div></div>`;}
+function review(){return formPage('Leave a review','Rate the equipment and the owner.',fld('st','Equipment rating (1 to 5)','number','5','5')+fld('st2','Owner rating (1 to 5)','number','5','5')+fld('tx','Your feedback','area','How was the rental?'),'Submit review',['go','#/renter/bookings']);}
+function report(){return formPage('Report a problem','Tell us about damaged, missing or misdescribed equipment. An administrator reviews the evidence.',fld('ty','What happened?','text','Damaged, missing accessory, not as described')+fld('tx','Details','area','Describe the problem'),'Submit report',['go','#/renter/bookings']);}
+function messages(){return `<div class="wrap page"><div style="max-width:640px;display:flex;flex-direction:column;gap:12px"><h1 style="font-size:36px">Messages · Ade Olawale</h1><div style="display:flex;flex-direction:column;gap:10px;margin:8px 0">${S.msgs.map(m=>`<div class="msg ${m[0]}">${m[1]}</div>`).join('')}</div><form onsubmit="return false" style="display:flex;gap:10px;flex-wrap:wrap"><label for="msg" class="sm muted" style="width:100%">Write a message</label><input class="inp" id="msg" style="flex:1 1 240px" placeholder="Type here"><button class="btn btn-o" data-a="send">Send</button></form></div></div>`;}
+
+/* ---------- RENTER ---------- */
+const RS=[['Overview','#/renter'],['My bookings','#/renter/bookings'],['Payment history','#/renter/payments'],['Notifications','#/renter/notifications'],['Messages','#/messages']];
+const rsw='';
+const rrows=()=>{const r=[];if(S.book!=='none')r.push(['live',BK.live()]);r.push(['mic',BK.mic()],['canon',BK.canon()],['dji',BK.dji()]);return r;};
+function renter(){const r=rrows(),n=s=>r.filter(x=>x[1].st===s).length;
+ return dash(RS,'Overview','My bookings','Demo data for the prototype',`<div class="stats">${stat('Pending approval',n('Pending Approval'),1)}${stat('Awaiting payment',n('Approved'))}${stat('Confirmed or active',n('Confirmed')+n('Active Rental'))}${stat('Completed',n('Completed'))}</div>
+<div style="display:flex;flex-direction:column;gap:12px">${lnk('#/renter/bookings','My bookings',r.length+' bookings')}${lnk('#/renter/payments','Payment history','Receipts and payments')}${lnk('#/renter/notifications','Notifications','Approvals, payments and reminders')}${lnk('#/messages','Messages','Chat with equipment owners')}</div>`,rsw);}
+function renterBookings(){const r=rrows();return dash(RS,'My bookings','My bookings','Select a booking to see its details',`<div style="display:flex;flex-direction:column;gap:12px">${r.map(x=>`<a class="box req" href="#/booking/${x[0]}"><div class="t"><h3 style="font-size:19px">${x[1].item}</h3><p class="sm muted" style="margin-top:4px">${x[1].dates} · ${hLabel(x[1].h)}</p><p style="font-weight:600;margin-top:4px">${fmt(x[1].amt)}</p></div>${pill(x[1].st)}</a>`).join('')}${S.book==='none'?`<p class="sm muted">Book the Sony FX3 to see a live booking here.</p>`:''}</div>`,rsw);}
+function renterPay(){const conf=S.book==='Confirmed';return dash(RS,'Payment history','Payment history','Demo data for the prototype',`<div class="box" style="padding:6px 20px">${conf?`<div class="kv"><span>Sony FX3 cinema camera</span><b>${fmt(bookTotals().total)} · Paid</b></div>`:''}<div class="kv"><span>Rode Wireless Pro mic kit</span><b>${fmt(36000+S.delivFee)} · Paid</b></div><div class="kv"><span>Canon R5 body</span><b>₦100,000 · Paid</b></div></div>`,rsw);}
+function renterNotes(){const n=[];if(S.book==='Approved')n.push(['Booking approved','Sony FX3: pay within '+S.deadline+' hours to confirm.']);if(S.book==='Pending Approval')n.push(['Request sent','Sony FX3: waiting for the owner to respond.']);if(S.book==='Confirmed')n.push(['Payment confirmed','Sony FX3: your booking is confirmed.']);n.push(['Rental return reminder','Rode Wireless Pro mic kit is due back on Sun 13 Dec.'],['Payment expired','DJI Mavic 3 Pro booking expired and the dates were released.']);
+ return dash(RS,'Notifications','Notifications','Demo data for the prototype',`<div class="box" style="padding:6px 20px">${n.map(x=>`<div class="kv" style="flex-direction:column;gap:2px"><b>${x[0]}</b><span class="sm muted">${x[1]}</span></div>`).join('')}</div>`,rsw);}
+
+/* ---------- OWNER ---------- */
+const OS=[['Overview','#/owner'],['Booking requests','#/owner/requests'],['My equipment','#/owner/equipment'],['Earnings and payouts','#/owner/earnings'],['Subscription','#/owner/subscription']];
+const osw='';
+const OBASE=[['Sony FX3 cinema camera','Tobi A.','Tue 15 – Fri 18 Dec','collect',195000],['Aputure 600d Pro kit','Chioma N.','Sun 20 – Mon 21 Dec','delivery',80000],['Sigma 24-70mm f/2.8','Emeka O.','Tue 22 – Thu 24 Dec','collect',54000]];
+function owner(){const pend=S.req.filter(x=>x==='Pending Approval').length,act=2+S.req.filter(x=>x==='Approved').length;
+ return dash(OS,'Overview','Overview','Demo data for the prototype',`<div class="stats">${stat('Listings',S.added?6:5)}${stat('Active bookings',act)}${stat('Pending requests',pend,1)}${stat('Pending payout','₦72,000')}</div>
+<div style="display:flex;flex-direction:column;gap:12px">${lnk('#/owner/requests','Booking requests',pend+' waiting for your approval')}${lnk('#/owner/equipment','My equipment','Add, edit or pause listings')}${lnk('#/owner/earnings','Earnings and payouts','Commission breakdown and payout history')}${lnk('#/owner/subscription','Subscription','Current plan: '+S.plan)}</div>`,osw);}
+function ownerReqs(){return dash(OS,'Booking requests','Booking requests','Select a request to review it',`<div style="display:flex;flex-direction:column;gap:12px">${OBASE.map((b,i)=>`<a class="box req" href="#/owner/request/${i}"><div class="t"><h3 style="font-size:19px">${b[0]}</h3><p class="sm muted" style="margin-top:4px">${b[1]} · ${b[2]}</p><p style="font-weight:600;margin-top:4px">${fmt(b[4])}</p></div>${pill(S.req[i])}</a>`).join('')}</div>`,osw);}
+function ownerReq(i){const b=OBASE[+i]||OBASE[0],s=S.req[+i],c=S.comm/100;
+ return dash(OS,'Booking requests',b[0],`Request from ${b[1]}`,`<div class="box" style="padding:22px;display:flex;flex-direction:column;gap:6px"><div class="row" style="align-items:center;gap:12px">${pill(s)}</div><div class="kv"><span class="muted">Dates</span><b>${b[2]}</b></div><div class="kv"><span class="muted">Handover</span><b>${hLabel(b[3])}</b></div><div class="kv"><span class="muted">Rental payment</span><b>${fmt(b[4])}</b></div><div class="kv"><span class="muted">CoSupply commission (${S.comm}%)</span><b>− ${fmt(b[4]*c)}</b></div><div class="kv"><b>Your earnings</b><b>${fmt(b[4]*(1-c))}</b></div></div>
+${s==='Pending Approval'?`<div class="row"><button class="btn btn-o" data-a="accept" data-v="${i}">Accept request</button><button class="btn btn-l" data-a="reject" data-v="${i}">Decline</button></div>`:s==='Approved'?`<div class="note">Accepted. Waiting for the renter to pay (${S.deadline}h deadline).</div>`:`<div class="note">You declined this request.</div>`}`,osw);}
+function ownerEq(){const g=[['Sony FX3 cinema camera','₦65,000','Lekki, Lagos','Live'],['Aputure 600d Pro kit','₦40,000','Ikeja, Lagos','Live'],['Sigma 24-70mm f/2.8','₦18,000','Yaba, Lagos','Live'],['Godox SL-60 two-light set','₦15,000','Surulere, Lagos','Paused'],['DJI Mini 4 Pro','₦35,000','Lekki, Lagos','Pending review']];if(S.added)g.unshift(['New listing','₦0','Lagos','Pending review']);
+ return dash(OS,'My equipment','My equipment','Select a listing to edit it',`<div><a class="btn btn-o" href="#/owner/add">+ Add equipment</a></div><div style="display:flex;flex-direction:column;gap:12px">${g.map(x=>`<a class="box req" href="#/owner/edit"><div class="t"><b>${x[0]}</b><p class="sm muted" style="margin-top:2px">${x[1]} / day · ${x[2]}</p></div>${pill(x[3])}</a>`).join('')}</div>`,osw);}
+function ownerForm(edit){return formPage(edit?'Edit equipment':'Add equipment','New listings are reviewed by an administrator before going live.',fld('en','Equipment name','text','Sony FX3',edit?'Sony FX3 cinema camera':'')+fld('ct','Category','text','Cameras',edit?'Cameras':'')+fld('br','Brand and model','text','Sony ILME-FX3',edit?'Sony ILME-FX3':'')+fld('ds','Description','area','Describe the equipment')+fld('cd','Condition','text','Excellent',edit?'Excellent':'')+fld('pr','Price per day (₦)','number','65000',edit?'65000':'')+fld('dp','Security deposit (₦)','number','150000',edit?'150000':'')+fld('lc','Location','text','Lekki, Lagos',edit?'Lekki, Lagos':'')+fld('ac','Accessories included','text','Batteries, charger, case')+fld('rt','Rental terms','area','Requirements for renters'),edit?'Save changes':'Submit for review',['addEq',edit?'':'1']);}
+function ownerEarn(){const c=S.comm/100,ex=195000;const pays=[['PAY-2044','Aputure 600d Pro kit',72000,'Processing'],['PAY-2031','Canon R5 body',90000,'Paid'],['PAY-2017','Sigma 24-70mm f/2.8',48600,'Paid']].map(p=>`<div class="kv"><div><b>${p[1]}</b><p class="sm muted">${p[0]}</p></div><div style="text-align:right"><b>${fmt(p[2])}</b><p style="margin-top:4px">${pill(p[3])}</p></div></div>`).join('');
+ return dash(OS,'Earnings and payouts','Earnings and payouts','Demo data for the prototype',`<div><h2 style="font-size:28px;margin-bottom:12px">Commission breakdown</h2><div class="box" style="padding:6px 20px"><div class="kv"><span>Rental payment · Sony FX3</span><b>${fmt(ex)}</b></div><div class="kv"><span>CoSupply commission (${S.comm}%)</span><b>− ${fmt(ex*c)}</b></div><div class="kv"><b>Your earnings</b><b>${fmt(ex*(1-c))}</b></div></div><p class="sm muted" style="margin-top:10px;line-height:1.5">The commission rate is set by CoSupply. Payment processing fees, deposits and refunds follow the payment policy.</p></div>
+<div><h2 style="font-size:28px;margin-bottom:12px">Payout history</h2><div class="box" style="padding:6px 20px">${pays}</div></div>`,osw);}
+function ownerSub(){return dash(OS,'Subscription','Subscription','Manage your plan',`<div class="box" style="padding:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><p class="sm muted">Current plan</p><h3 style="font-size:26px;margin-top:2px">${S.plan}</h3><p class="sm muted" style="margin-top:6px">${S.plan==='Free'?`3 of ${S.freeLimit} active listings used`:'Higher listing limit on this plan'}</p></div><a class="btn btn-o" href="#/plans">Compare plans and upgrade</a></div>`,osw);}
+
+function plans(){
+ const P=(name,who,feats)=>`<div class="plan ${S.plan===name?'cur':''}"><div><h2 style="font-size:30px">${name}</h2><p class="sm muted" style="margin-top:6px;line-height:1.5">${who}</p></div>
+<p style="font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:700">${name==='Free'?'Free':'Price set by CoSupply'}</p>
+<ul>${feats.map(f=>`<li>${f}</li>`).join('')}</ul>
+${S.plan===name?`<button class="btn" disabled>Current plan</button>`:`<button class="btn ${name==='Free'?'btn-l':'btn-o'}" data-a="plan" data-v="${name}">${name==='Free'?'Switch to Free':'Upgrade to '+name}</button>`}</div>`;
+ return `<div class="wrap page"><div style="max-width:720px"><h1>Plans for equipment owners</h1><p class="muted" style="margin-top:10px;font-size:17px;line-height:1.55">Renters never need a subscription. Owners start free and upgrade for more tools. Prices and limits are configured by CoSupply.</p></div>
+<div class="plans">
+${P('Free','For individuals and new owners.',['Create an owner account',`List up to ${S.freeLimit} active items`,'Receive booking requests','Approve or decline bookings','Basic availability management','Basic booking information','Basic earnings dashboard','Booking notifications','Standard commission on rentals'])}
+${P('Pro','For photographers, videographers and creatives with a growing kit list.',['Higher or unlimited listings','Advanced booking calendar','Detailed earnings analytics','Booking performance reports','Business profile customisation','More images per listing','Priority customer support'])}
+${P('Business','For rental companies, studios and production businesses.',['Large or unlimited inventory','Multiple staff accounts','Team and booking management','Bulk equipment uploads','Advanced earnings and transaction reports','Priority customer support'])}
+</div><p class="demo">Prototype: choosing a plan only changes the demo state. No payment is taken.</p></div>`;
+}
+
+/* ---------- ADMIN ---------- */
+const AS=[['Overview','#/admin'],['Settings','#/admin/settings'],['Transactions','#/admin/transactions'],['Disputes','#/admin/disputes'],['Plans','#/admin/plans']];
+const TX=[['TX-3081','Sony FX3 cinema camera',195000,'Paid'],['TX-3074','Aputure 600d Pro kit',80000,'Paid'],['TX-3066','Canon R5 body',100000,'Paid'],['TX-3052','Rode Wireless Pro mic kit',36000,'Paid'],['TX-3049','DJI Mavic 3 Pro',110000,'Refunded']];
+function admin(){const c=S.comm/100,rev=TX.filter(t=>t[3]==='Paid').reduce((a,t)=>a+t[2],0);
+ return dash(AS,'Overview','Admin overview','Demo data for the prototype',`<div class="stats">${stat('Transactions',TX.length)}${stat('Rental revenue',fmt(rev))}${stat(`Commission earned (${S.comm}%)`,fmt(rev*c),1)}${stat('Owner earnings',fmt(rev*(1-c)))}${stat('Pending bookings',S.req.filter(x=>x==='Pending Approval').length)}${stat('Active subscriptions',17)}</div>
+<div style="display:flex;flex-direction:column;gap:12px">${lnk('#/admin/settings','Commercial settings','Commission, limits, deadlines, delivery')}${lnk('#/admin/transactions','Transactions','Payments, commission, refunds')}${lnk('#/admin/disputes','Disputes',S.disputes.filter(x=>x==='Open').length+' open')}${lnk('#/admin/plans','Subscription plans','Free, Pro and Business')}</div>`);}
+function adminSet(){const cfg=(label,val,key,step,hint)=>`<div class="cfg"><div><b>${label}</b><p class="sm muted">${hint}</p></div><div style="display:flex;align-items:center;gap:12px"><button class="stepb" data-a="cfg" data-v="${key}:-${step}" aria-label="Decrease ${label}">−</button><b style="min-width:84px;text-align:center">${val}</b><button class="stepb" data-a="cfg" data-v="${key}:${step}" aria-label="Increase ${label}">+</button></div></div>`;
+ return dash(AS,'Settings','Commercial settings','Changes update the whole prototype',`<div class="box" style="overflow:hidden">${cfg('Rental commission',S.comm+'%','comm',1,'Applied to every successful rental. Illustrative default.')}${cfg('Free plan listing limit',S.freeLimit+' items','freeLimit',1,'Active listings allowed on the Free plan.')}${cfg('Payment deadline',S.deadline+' hours','deadline',6,'Time an approved renter has to pay before the booking expires.')}${cfg('Delivery charge',fmt(S.delivFee),'delivFee',500,'Shown separately from the rental price at booking.')}</div>`);}
+function adminTx(){const c=S.comm/100;return dash(AS,'Transactions','Transactions','Demo data for the prototype',`<div class="box" style="overflow:hidden">${TX.map(t=>`<div class="gear"><div style="flex:1 1 200px;min-width:0"><b>${t[1]}</b><p class="sm muted">${t[0]}</p></div><div style="flex:1 1 220px" class="sm muted">${fmt(t[2])} · commission ${t[3]==='Paid'?fmt(t[2]*c):'—'} · owner ${t[3]==='Paid'?fmt(t[2]*(1-c)):'—'}</div>${pill(t[3])}</div>`).join('')}</div>`);}
+function adminDis(){const d=[['Missing battery on return','Sony FX3 cinema camera · Tobi A.'],['Item not as described','Godox SL-60 two-light set · Kemi B.']];return dash(AS,'Disputes','Disputes','Review booking records and handover evidence',`<div class="box" style="overflow:hidden">${d.map((x,i)=>`<div class="gear"><div style="flex:1 1 240px"><b>${x[0]}</b><p class="sm muted">${x[1]}</p></div>${pill(S.disputes[i])}${S.disputes[i]==='Open'?`<button class="btn btn-l btn-s" data-a="resolve" data-v="${i}">Mark resolved</button>`:''}</div>`).join('')}</div>`);}
+function adminPlans(){return dash(AS,'Plans','Subscription plans','Prices and limits are configurable',`<div class="box" style="padding:6px 20px"><div class="kv"><span>Free</span><b>${S.freeLimit} active listings</b></div><div class="kv"><span>Pro</span><b>Price and limits not set</b></div><div class="kv"><span>Business</span><b>Price and limits not set</b></div></div><p class="sm muted">Pro and Business prices and limits are open business decisions.</p>`);}
+
+/* ---------- ROUTER ---------- */
+function route(){
+ const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean),a=p[0]||'home',b=p[1];
+ const T={home:['CoSupply · Create more. Own less.',home],explore:['Explore equipment',explore],how:['How it works',how],faq:['FAQs',faq],supplier:['Become a supplier',supplier],
+  signin:['Sign in',signin],signup:['Create account',signup],forgot:['Forgot password',forgot],verify:['Verify email',verify],
+  details:['Sony FX3 cinema camera',details],reviews:['Reviews',reviews],review:['Leave a review',review],report:['Report a problem',report],messages:['Messages',messages],pay:['Pay',pay],plans:['Plans',plans],
+  booking:['Booking',()=>booking(b||'live')],page:['CoSupply',()=>info(b)]};
+ if(a==='renter')return [b==='bookings'?'My bookings':b==='payments'?'Payment history':b==='notifications'?'Notifications':'My bookings · CoSupply',b==='bookings'?renterBookings:b==='payments'?renterPay:b==='notifications'?renterNotes:renter,'renter'];
+ if(a==='owner'){const m={requests:ownerReqs,equipment:ownerEq,earnings:ownerEarn,subscription:ownerSub,add:()=>ownerForm(0),edit:()=>ownerForm(1),request:()=>ownerReq(p[2])};return ['Owner dashboard',m[b]||owner,'owner'];}
+ if(a==='admin'){const m={settings:adminSet,transactions:adminTx,disputes:adminDis,plans:adminPlans};return ['Admin',m[b]||admin,'admin'];}
+ const t=T[a]||T.home;return [t[0],t[1],T[a]?a:'home'];
+}
+function render(){
+ const [title,fn,on]=route();
+ const back=on==='home'&&!location.hash.replace('#','').replace('/','')?'':`<div class="wrap backbar"><button class="back" data-a="back">← Back</button></div>`;
+ const dsh=['renter','owner','admin'].includes(on);document.getElementById('app').innerHTML=(dsh?dnav(on):nav(on))+back+fn()+(dsh?'':footer());
+ document.title=title+(title.includes('CoSupply')?'':' · CoSupply');
+}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
+document.addEventListener('input',e=>{if(e.target.id==='addr')S.addr=e.target.value;});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');if(!t||t.disabled)return;
+ const a=t.dataset.a,v=t.dataset.v,y=window.scrollY;
+ if(a==='back'){e.preventDefault();if(history.length>1)history.back();else location.hash='#/';return;}
+ if(a==='go'){e.preventDefault();location.hash=v;return;}
+ if(a==='catgo'){S.cat=v;return;}
+ if(a==='role'){S.role=v;if(t.tagName==='A')return;}
+ else if(a==='cat')S.cat=v;
+ else if(a==='sort')S.sort=v;
+ else if(a==='dec')S.days=Math.max(1,S.days-1);
+ else if(a==='inc')S.days=Math.min(7,S.days+1);
+ else if(a==='handover')S.handover=v;
+ else if(a==='request'){S.book='Pending Approval';location.hash='#/booking';return;}
+ else if(a==='demoApprove')S.book='Approved';
+ else if(a==='pay'){S.book='Confirmed';location.hash='#/booking';return;}
+ else if(a==='accept')S.req[+v]='Approved';
+ else if(a==='reject')S.req[+v]='Declined';
+ else if(a==='plan'){S.plan=v;location.hash='#/owner/subscription';return;}
+ else if(a==='resolve')S.disputes[+v]='Resolved';
+ else if(a==='addEq'){if(v==='1')S.added=true;location.hash='#/owner/equipment';return;}
+ else if(a==='send'){e.preventDefault();const i=document.getElementById('msg');if(i&&i.value.trim())S.msgs.push(['me',i.value.trim()]);}
+ else if(a==='cfg'){const [k,d]=v.split(':'),n=+d,lim={comm:[1,30],freeLimit:[1,50],deadline:[6,72],delivFee:[0,50000]}[k];S[k]=Math.min(lim[1],Math.max(lim[0],S[k]+n));}
+ render();window.scrollTo(0,y);
+});
+render();
+</script>
+</body>
+</html>
